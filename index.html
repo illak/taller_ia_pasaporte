@@ -6,7 +6,7 @@
 <title>Pasaporte IA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@500;700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;800&family=Caveat:wght@500;700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
 <style>
 :root {
   /* Un solo mundo visual: un pasaporte con la identidad del Campus Innova. Tapa azul con amarillo, hojas celestes muy claras con guilloché, un color de tinta por estación. */
@@ -21,8 +21,8 @@
   --st-apps: #c4600c;
   --st-prompts: #a84078;
   --bar: #00867f;
-  --font-display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
-  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Raleway", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Raleway", "Segoe UI", system-ui, sans-serif;
   --font-hand: "Caveat", "Comic Sans MS", cursive;
   --font-mrz: "Courier Prime", "Courier New", monospace;
   color-scheme: light;
@@ -35,6 +35,8 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 17px;
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
   line-height: 1.5;
   min-height: 100%;
 }
@@ -123,7 +125,7 @@ h3 { font-size: 19px; font-weight: 800; }
 .cover-title { font-size: clamp(50px, 8vw, 88px); font-weight: 800; letter-spacing: .04em; line-height: .92; }
 .cover-sub { font-size: 17px; color: #dbe5f5; max-width: 36ch; margin: 0; }
 .cover-facts { display: flex; flex-wrap: wrap; gap: 10px 26px; color: #dbe5f5; font-size: 15px; }
-.cover-facts b { font-family: var(--font-display); font-size: 28px; color: var(--accent); display: block; line-height: 1; font-variant-numeric: tabular-nums; }
+.cover-facts b { font-family: var(--font-display); font-size: 28px; color: var(--accent); display: block; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
 .cover-hint { margin: 0; font-size: 14px; color: #b8c6e0; }
 .cover-hint.center { text-align: center; }
 .cs-row { display: flex; gap: 14px; margin-top: 8px; }
@@ -242,7 +244,7 @@ h3 { font-size: 19px; font-weight: 800; }
   border-radius: 999px; padding: 4px 11px; font-size: 14px; cursor: pointer;
   display: inline-flex; gap: 6px; align-items: center;
 }
-.chip .n { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+.chip .n { font-variant-numeric: lining-nums tabular-nums; color: var(--muted); font-size: 13px; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .chip[aria-pressed="true"] .n { color: #c3d0e6; }
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 14px; }
@@ -277,7 +279,7 @@ h3 { font-size: 19px; font-weight: 800; }
 .bar-row .name { font-weight: 700; font-size: 15px; line-height: 1.2; }
 .bar-track { position: relative; height: 22px; display: flex; align-items: center; gap: 8px; }
 .bar-fill { height: 18px; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; }
-.bar-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px; color: var(--ink); }
+.bar-val { font-variant-numeric: lining-nums tabular-nums; font-weight: 700; font-size: 15px; color: var(--ink); }
 .bar-split { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
 .method { font-size: 14px; color: var(--muted); margin-top: 14px; max-width: 60ch; }
 .theme-detail {
@@ -605,11 +607,11 @@ function stampSVG(st, cls) {
       <circle cx="80" cy="80" r="66" stroke-width="1.5"/>
       <circle cx="80" cy="80" r="44" stroke-width="2"/>
     </g>
-    <text fill="${st.hex}" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="${top.length > 10 ? 11 : 14}" letter-spacing="2">
+    <text fill="${st.hex}" font-family="Raleway, sans-serif" font-weight="800" font-size="${top.length > 10 ? 11 : 14}" letter-spacing="2">
       <textPath href="#${id}" startOffset="25%" text-anchor="middle">★ ${esc(top)} ★</textPath>
     </text>
-    <text x="80" y="76" text-anchor="middle" fill="${st.hex}" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13" letter-spacing="1">ESTACIÓN</text>
-    <text x="80" y="104" text-anchor="middle" fill="${st.hex}" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30">${st.n}</text>
+    <text x="80" y="76" text-anchor="middle" fill="${st.hex}" font-family="Raleway, sans-serif" font-weight="800" font-size="13" letter-spacing="1">ESTACIÓN</text>
+    <text x="80" y="104" text-anchor="middle" fill="${st.hex}" font-family="Raleway, sans-serif" font-weight="800" font-size="30">${st.n}</text>
   </svg>`;
 }
 
@@ -760,7 +762,7 @@ function drawStamp(ctx, st, cx, cy, r, on, rot) {
   // texto en arco
   const label = "★ " + st.name.toUpperCase() + " ★";
   const fs = r * (label.length > 14 ? 0.13 : 0.17);
-  ctx.font = `800 ${fs}px "Bricolage Grotesque", sans-serif`;
+  ctx.font = `800 ${fs}px "Raleway", sans-serif`;
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   const rad = r * 0.69, spacing = fs * 0.12;
   const widths = [...label].map(c => ctx.measureText(c).width + spacing);
@@ -771,18 +773,18 @@ function drawStamp(ctx, st, cx, cy, r, on, rot) {
     ctx.save(); ctx.rotate(a); ctx.translate(rad, 0); ctx.rotate(Math.PI / 2); ctx.fillText(c, 0, 0); ctx.restore();
     ang += widths[i] / rad;
   });
-  ctx.font = `800 ${r * 0.16}px "Bricolage Grotesque", sans-serif`;
+  ctx.font = `800 ${r * 0.16}px "Raleway", sans-serif`;
   ctx.fillText("ESTACIÓN", 0, -r * 0.12);
-  ctx.font = `800 ${r * 0.38}px "Bricolage Grotesque", sans-serif`;
+  ctx.font = `800 ${r * 0.38}px "Raleway", sans-serif`;
   ctx.fillText(String(st.n), 0, r * 0.25);
   ctx.restore();
 }
 async function buildVisaImage() {
   try {
     await Promise.all([
-      document.fonts.load('800 40px "Bricolage Grotesque"'),
-      document.fonts.load('400 24px "Atkinson Hyperlegible"'),
-      document.fonts.load('700 24px "Atkinson Hyperlegible"'),
+      document.fonts.load('500 24px "Raleway"'),
+      document.fonts.load('700 24px "Raleway"'),
+      document.fonts.load('800 40px "Raleway"'),
       document.fonts.load('700 60px "Caveat"'),
       document.fonts.load('700 28px "Courier Prime"')
     ]);
@@ -791,6 +793,9 @@ async function buildVisaImage() {
   await Promise.all([logoCampus, logoInnova, ribbon].map(img => img.decode().catch(() => {})));
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
+  // El canvas toma las cifras alineadas solo si está en el documento: se agrega fuera de la vista y se quita al terminar.
+  c.style.cssText = "position:fixed;left:-9999px;top:0;font-variant-numeric:lining-nums;font-feature-settings:'lnum'";
+  document.body.appendChild(c);
   const ctx = c.getContext("2d");
   // papel + guilloché
   ctx.fillStyle = "#f2f7fa"; ctx.fillRect(0, 0, W, H);
@@ -808,12 +813,12 @@ async function buildVisaImage() {
   // encabezado
   ctx.fillStyle = "#284070"; ctx.fillRect(0, 0, W, 170);
   ctx.fillStyle = "#f6bc2c"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
-  ctx.font = '700 22px "Atkinson Hyperlegible", sans-serif';
+  ctx.font = '700 22px "Raleway", sans-serif';
   ctx.fillText("PASAPORTE IA  ·  VÁLIDA PARA TODO EL VIAJE", 70, 62);
-  ctx.font = '800 64px "Bricolage Grotesque", sans-serif';
+  ctx.font = '800 64px "Raleway", sans-serif';
   ctx.fillText("VISA · IA RESPONSABLE", 70, 135);
   // nombre
-  ctx.fillStyle = "#4a5d80"; ctx.font = '700 20px "Atkinson Hyperlegible", sans-serif';
+  ctx.fillStyle = "#4a5d80"; ctx.font = '700 20px "Raleway", sans-serif';
   ctx.fillText("NOMBRE DEL VIAJERO/A", 70, 222);
   const name = (nameIn.value || "").trim() || "Viajero/a";
   ctx.fillStyle = "#1f3358"; ctx.font = '700 72px "Caveat", cursive';
@@ -826,12 +831,12 @@ async function buildVisaImage() {
   RULES.forEach((r, i) => {
     ctx.fillStyle = "#1f3358";
     ctx.beginPath(); ctx.arc(92, y - 12, 22, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#f2f7fa"; ctx.font = '700 24px "Atkinson Hyperlegible", sans-serif'; ctx.textAlign = "center";
+    ctx.fillStyle = "#f2f7fa"; ctx.font = '700 24px "Raleway", sans-serif'; ctx.textAlign = "center";
     ctx.fillText(String(i + 1), 92, y - 3);
     ctx.textAlign = "left"; ctx.fillStyle = "#1f3358";
-    ctx.font = '800 34px "Bricolage Grotesque", sans-serif';
+    ctx.font = '800 34px "Raleway", sans-serif';
     ctx.fillText(r.t, 134, y);
-    ctx.font = '400 25px "Atkinson Hyperlegible", sans-serif'; ctx.fillStyle = "#33466b";
+    ctx.font = '500 25px "Raleway", sans-serif'; ctx.fillStyle = "#33466b";
     const lines = wrapLines(ctx, r.d, W - 134 - 70);
     lines.forEach((ln, j) => ctx.fillText(ln, 134, y + 38 + j * 32));
     y += 38 + lines.length * 32 + 30;
@@ -841,10 +846,10 @@ async function buildVisaImage() {
   const rots = [-0.16, 0.12, -0.07];
   STATIONS.forEach((st, i) => drawStamp(ctx, st, 150 + i * 165, sy, 78, visited.has(st.id), rots[i]));
   ctx.fillStyle = "#4a5d80"; ctx.textAlign = "left";
-  ctx.font = '700 22px "Atkinson Hyperlegible", sans-serif';
+  ctx.font = '700 22px "Raleway", sans-serif';
   const nv = STATIONS.filter(s => visited.has(s.id)).length;
   ctx.fillText(nv === 3 ? "Recorrí las 3 estaciones" : `Sellos: ${nv} de 3`, 620, sy - 10);
-  ctx.font = '400 20px "Atkinson Hyperlegible", sans-serif';
+  ctx.font = '500 20px "Raleway", sans-serif';
   ctx.fillText(`Reglas que salen de ${ALL.length} respuestas`, 620, sy + 22);
   ctx.restore();
   // banda MRZ
@@ -852,6 +857,7 @@ async function buildVisaImage() {
   ctx.fillStyle = "#1f3358"; ctx.font = '700 29px "Courier Prime", monospace';
   const m = document.getElementById("mrz").innerHTML.split("<br>").map(t => t.replace(/&lt;/g, "<"));
   m.forEach((ln, i) => ctx.fillText(ln, 60, H - 64 + i * 38));
+  c.remove();
   return c;
 }
 
@@ -966,7 +972,7 @@ const wheelG = document.getElementById("wheelG");
     const mid = a0 + SEG / 2;
     html += `<g transform="rotate(${mid} 160 160)"><text x="160" y="${160 - 96}" text-anchor="middle"
       transform="rotate(90 160 ${160 - 96})" dominant-baseline="middle" fill="${WHEEL_COLORS[i % WHEEL_COLORS.length][1]}"
-      font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="${SHORT[k].length > 12 ? 12.5 : 14}">${esc(SHORT[k])}</text></g>`;
+      font-family="Raleway, sans-serif" font-weight="800" font-size="${SHORT[k].length > 12 ? 12.5 : 14}">${esc(SHORT[k])}</text></g>`;
     const [dx, dy] = pt(a0, 140); html += `<circle cx="${dx.toFixed(2)}" cy="${dy.toFixed(2)}" r="4" fill="#ffffff" stroke="#17274a" stroke-width="1.5"/>`;
   });
   html += `<circle cx="160" cy="160" r="152" fill="none" stroke="#ffffff" stroke-width="4"/>`;

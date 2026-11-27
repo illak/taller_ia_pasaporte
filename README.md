@@ -117,7 +117,7 @@ La página usa la identidad del **Campus de Innovación Educativa / Innova Futur
 ## Aspectos técnicos
 
 - Un único archivo HTML con CSS y JavaScript embebidos, sin frameworks.
-- **Tipografías** (Google Fonts): Bricolage Grotesque (títulos), Atkinson Hyperlegible (texto, elegida por su legibilidad), Caveat (frases de los chicos) y Courier Prime (banda de la visa).
+- **Tipografías** (Google Fonts): Raleway (títulos y texto, la tipografía habitual del Campus; con cifras alineadas), Caveat (frases de los chicos) y Courier Prime (banda de la visa).
 - **Imagen de la visa:** se dibuja con Canvas 2D, sin librerías externas.
 - **Descarga:** usa la capacidad `downloads` del entorno de publicación. Abierto como archivo local, se usa el método alternativo de guardar la imagen manualmente.
 - **Colores de las estaciones:** celeste, naranja y magenta, tomados de la paleta del Campus. Además, cada estación se identifica siempre por su nombre, no solo por el color.
