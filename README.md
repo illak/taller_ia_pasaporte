@@ -83,7 +83,7 @@ Las seis reglas son conclusiones generales. Cada una se apoya en uno o más tema
 - **Ruleta:** se gira con el botón *GIRÁ* o arrastrándola. Al frenar muestra una frase al azar del tema que salió, con acceso al detalle de ese tema.
 - **Sellos de la tapa:** cada toque muestra una frase al azar de esa estación.
 - **Sellos del pasaporte:** se ganan al visitar cada estación y aparecen en *El viaje* y en la visa.
-- **Visa en imagen:** genera un JPG de 1080 × 1500 px con los logos del Campus, el nombre, las reglas, los sellos y la banda tipo pasaporte. Se descarga con el botón *Descargar JPG*. Si la descarga no está disponible, la imagen se puede guardar manteniéndola apretada o con clic derecho.
+- **Visa en imagen:** genera un JPG de 1080 × 1460 px con los logos del Campus, el nombre, las reglas, los sellos y la banda tipo pasaporte. Se descarga con el botón *Descargar JPG*. Si la descarga no está disponible, la imagen se puede guardar manteniéndola apretada o con clic derecho.
 - **Sonido:** se puede apagar con el botón *Sonido* de la tapa.
 - **Navegación:** pestañas superiores, botones Anterior / Siguiente y enlaces directos por página (`#tapa`, `#viajero`, `#videos`, `#apps`, `#prompts`, `#temas`, `#visa`).
 
@@ -108,7 +108,7 @@ Los conteos de la tapa, de las estaciones, del gráfico de temas y de las reglas
 
 La página usa la identidad del **Campus de Innovación Educativa / Innova Futuro**:
 
-- **Encabezado** con ambos logos y la cinta de colores, visible en todas las páginas y en la visa descargable.
+- **Encabezado:** franja con la cinta de colores de fondo y ambos logos encima, sobre blanco translúcido, visible en todas las páginas y en la visa descargable.
 - **Colores:** azul `#284070`, teal `#00a098`, celeste `#0098d8`, magenta `#a84078`, naranja `#e87820` y amarillo `#f6bc2c`. La ruleta suma azul oscuro, verde y rojo de los logos.
 - Los logos y la cinta están embebidos en `index.html` como `data:` URI (ids `logoCampus`, `logoInnova` y `ribbon`). Para reemplazarlos, cambiar el atributo `src`. Al estar embebidos, la visa en imagen también funciona al abrir el archivo localmente.
 
