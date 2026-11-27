@@ -83,7 +83,7 @@ Las seis reglas son conclusiones generales. Cada una se apoya en uno o más tema
 - **Ruleta:** se gira con el botón *GIRÁ* o arrastrándola. Al frenar muestra una frase al azar del tema que salió, con acceso al detalle de ese tema.
 - **Sellos de la tapa:** cada toque muestra una frase al azar de esa estación.
 - **Sellos del pasaporte:** se ganan al visitar cada estación y aparecen en *El viaje* y en la visa.
-- **Visa en imagen:** genera un JPG de 1080 × 1350 px con el nombre, las reglas, los sellos y la banda tipo pasaporte. Se descarga con el botón *Descargar JPG*. Si la descarga no está disponible, la imagen se puede guardar manteniéndola apretada o con clic derecho.
+- **Visa en imagen:** genera un JPG de 1080 × 1500 px con los logos del Campus, el nombre, las reglas, los sellos y la banda tipo pasaporte. Se descarga con el botón *Descargar JPG*. Si la descarga no está disponible, la imagen se puede guardar manteniéndola apretada o con clic derecho.
 - **Sonido:** se puede apagar con el botón *Sonido* de la tapa.
 - **Navegación:** pestañas superiores, botones Anterior / Siguiente y enlaces directos por página (`#tapa`, `#viajero`, `#videos`, `#apps`, `#prompts`, `#temas`, `#visa`).
 
@@ -104,12 +104,22 @@ Los conteos de la tapa, de las estaciones, del gráfico de temas y de las reglas
 
 ---
 
+## Identidad visual
+
+La página usa la identidad del **Campus de Innovación Educativa / Innova Futuro**:
+
+- **Encabezado** con ambos logos y la cinta de colores, visible en todas las páginas y en la visa descargable.
+- **Colores:** azul `#284070`, teal `#00a098`, celeste `#0098d8`, magenta `#a84078`, naranja `#e87820` y amarillo `#f6bc2c`. La ruleta suma azul oscuro, verde y rojo de los logos.
+- Los logos y la cinta están embebidos en `index.html` como `data:` URI (ids `logoCampus`, `logoInnova` y `ribbon`). Para reemplazarlos, cambiar el atributo `src`. Al estar embebidos, la visa en imagen también funciona al abrir el archivo localmente.
+
+---
+
 ## Aspectos técnicos
 
 - Un único archivo HTML con CSS y JavaScript embebidos, sin frameworks.
 - **Tipografías** (Google Fonts): Bricolage Grotesque (títulos), Atkinson Hyperlegible (texto, elegida por su legibilidad), Caveat (frases de los chicos) y Courier Prime (banda de la visa).
 - **Imagen de la visa:** se dibuja con Canvas 2D, sin librerías externas.
 - **Descarga:** usa la capacidad `downloads` del entorno de publicación. Abierto como archivo local, se usa el método alternativo de guardar la imagen manualmente.
-- **Colores de las estaciones:** azul, naranja y violeta, validados para que se distingan con distintos tipos de daltonismo. Además, cada estación se identifica siempre por su nombre, no solo por el color.
+- **Colores de las estaciones:** celeste, naranja y magenta, tomados de la paleta del Campus. Además, cada estación se identifica siempre por su nombre, no solo por el color.
 - **Accesibilidad:** foco visible con teclado, etiquetas en los controles y respeto de la preferencia de movimiento reducido (la ruleta da el resultado sin animación).
 - **Diseño adaptable:** funciona en celular y en pantalla grande.
